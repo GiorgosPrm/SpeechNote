@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct PreviewsNotesView: View {
-    @Query(sort: \Note.createdAt, order: .reverse) private var notes: [Note]
+    @Query(sort: \Note.updatedAt, order: .reverse) private var notes: [Note]
     @Environment(\.modelContext) private var modelContext
     
     var body: some View {
@@ -20,16 +20,43 @@ struct PreviewsNotesView: View {
                 } else {
                     Section("Saved Notes") {
                         ForEach(notes) { note in
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(note.content)
-                                    .font(.body)
-                                    .lineLimit(3)
-                                 
-                                Text(note.createdAt.formatted(date: .abbreviated, time: .shortened))
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
+                            NavigationLink {
+                                NewNoteEditorView(note: note)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(note.content)
+                                        .font(.body)
+                                        .lineLimit(3)
+
+                                    Text(note.updatedAt.formatted(date: .abbreviated, time: .shortened))
+                                        .font(.caption)
+                                        .foregroundColor(.secondary)
+                                }
+                                .padding(.vertical, 4)
                             }
-                            .padding(.vertical, 4)
+                            .contextMenu {
+                                ShareLink(item: note.content) {
+                                    Label("Share", systemImage: "square.and.arrow.up")
+                                }
+                                Button {
+                                    UIPasteboard.general.string = note.content
+                                } label: {
+                                    Label("Copy Text", systemImage: "doc.on.doc")
+                                }
+                                Divider()
+                                Button(role: .destructive) {
+                                    modelContext.delete(note)
+                                    try? modelContext.save()
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                            }
+                            .swipeActions(edge: .leading) {
+                                ShareLink(item: note.content) {
+                                    Label("Share", systemImage: "square.and.arrow.up")
+                                }
+                                .tint(.blue)
+                            }
                         }
                         .onDelete(perform: deleteNotes)
                     }
@@ -45,6 +72,7 @@ struct PreviewsNotesView: View {
         for index in offsets {
             modelContext.delete(notes[index])
         }
+        try? modelContext.save()
     }
 }
 

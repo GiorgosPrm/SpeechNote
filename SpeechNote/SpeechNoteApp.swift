@@ -5,8 +5,10 @@ import SwiftUI
 struct SpeechNoteApp: App {
     var body: some Scene {
         WindowGroup {
-            LaunchScreenView()
+            NavigationStack {
+                HomeScreen()
+            }
+            .modelContainer(for: Note.self)
         }
-        .modelContainer(for: Note.self) //Sets local storage
     }
 }

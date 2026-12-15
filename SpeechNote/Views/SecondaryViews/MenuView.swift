@@ -3,6 +3,7 @@ import SwiftUI
 struct MenuView: View {
     @State private var showLanguages = false
     @State private var showAbout = false
+    @State private var showHelp = false
     @AppStorage("selectedLanguage") private var selectedLanguage = "en-US"
     let languages = [
         ("Ελληνικά", "el-GR"),
@@ -34,7 +35,7 @@ struct MenuView: View {
             Divider()
 
             Button {
-                // Action for Help or Feedback
+                showHelp = true
             } label: {
                 Label("Help & Feedback", systemImage: "questionmark.circle")
             }
@@ -47,22 +48,19 @@ struct MenuView: View {
                 .clipShape(Circle())
         }
         .sheet(isPresented: $showLanguages) {
-            NavigationView {
+            NavigationStack {
                 List(languages, id: \.1) { language in
                     Button(action: {
-                        // 1. Αποθηκεύουμε την επιλογή του χρήστη
                         selectedLanguage = language.1
-                        // 2. Κλείνουμε το sheet αυτόματα
                         showLanguages = false
                     }) {
                         HStack {
-                            Text(language.0) // Το όνομα (π.χ. "Ελληνικά")
+                            Text(language.0)
                                 .font(.body)
                                 .foregroundColor(.primary)
                             
                             Spacer()
                             
-                            // Αν αυτή είναι η επιλεγμένη γλώσσα, δείξε ένα checkmark (προαιρετικά)
                             if selectedLanguage == language.1 {
                                 Image(systemName: "checkmark")
                                     .foregroundColor(.blue)
@@ -71,22 +69,42 @@ struct MenuView: View {
                     }
                 }
                 .navigationTitle("Select Language")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") {
+                            showLanguages = false
+                        }
+                    }
+                }
             }
         }
         .sheet(isPresented: $showAbout) {
-            ZStack {
-                Image("logo")
-                    .opacity(0.1)
-                VStack {
-                    Text("About SpeechNote")
-                        .font(.title)
-                    Text("SpeechNote is a minimal speech-to-text voice note application designed to effortlessly capture your thoughts. By turning live audio directly into plain text documents, Noted lets you dictate ideas, meeting notes, and reminders hands-free, keeping everything organized and saved right on your device.")
-                        .multilineTextAlignment(.center)
+            NavigationStack {
+                ZStack {
+                    Image("logo")
+                        .opacity(0.1)
+                    VStack {
+                        Text("About SpeechNote")
+                            .font(.title)
+                        Text("SpeechNote is a minimal speech-to-text voice note application designed to effortlessly capture your thoughts. By turning live audio directly into plain text documents, SpeechNote lets you dictate ideas, meeting notes, and reminders hands-free, keeping everything organized and saved right on your device.")
+                            .multilineTextAlignment(.center)
+                    }
+                    .padding()
+                    .frame(maxWidth: 400)
                 }
-                .padding()
-                .frame(maxWidth: 400)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") {
+                            showAbout = false
+                        }
+                    }
+                }
             }
         }
+        .sheet(isPresented: $showHelp) {
+            HelpFeedbackView()
+        }
+        
     }
 }
 

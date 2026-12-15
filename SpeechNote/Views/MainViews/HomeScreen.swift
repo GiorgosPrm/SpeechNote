@@ -1,45 +1,44 @@
 
+import SwiftData
 import SwiftUI
 
 struct HomeScreen: View {
-    @State private var showLanguages = false
-    @State private var showAbout = false
-    
     var body: some View {
-        NavigationStack {
-            ZStack {
-                LinearGradient(colors: [backgroundColor, lightGreen, beige], startPoint: .topLeading, endPoint: .bottomTrailing)
-                    .glassEffect(in: .rect(cornerRadius: 20.0))
-                    .ignoresSafeArea()
+        ZStack {
+            LinearGradient(colors: [backgroundColor, lightGreen, beige], startPoint: .topLeading, endPoint: .bottomTrailing)
+                .glassEffect(in: .rect(cornerRadius: 20.0))
+                .ignoresSafeArea()
+            
+            VStack (alignment: .leading) {
                 
-                VStack (alignment: .leading) {
-                    
-                    MenuView()
-                    
-                    GlassEffectContainer(spacing: 20) {
-                        VStack (spacing: 20){
-                            NavigationLink {
-                                NewNoteEditorView()
-                            } label: {
-                                RecordingButtonView()
-                            }
-                            .buttonStyle(.plain)
-                            Spacer()
-                            PreviewsNotesView()
+                MenuView()
+                
+                GlassEffectContainer(spacing: 20) {
+                    VStack (spacing: 20){
+                        NavigationLink {
+                            NewNoteEditorView()
+                        } label: {
+                            RecordingButtonView()
                         }
-                        .padding()
+                        .buttonStyle(.plain)
+                        Spacer()
+                        PreviewsNotesView()
                     }
-                    
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding()
                 }
-                .toolbarBackground(.hidden, for: .navigationBar)
+                
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .toolbarBackground(.hidden, for: .navigationBar)
         }
     }
 }
 
 struct HomeScreenView_Previews: PreviewProvider {
     static var previews: some View {
-        HomeScreen()
+        NavigationStack {
+            HomeScreen()
+        }
+        .modelContainer(for: Note.self, inMemory: true)
     }
 }

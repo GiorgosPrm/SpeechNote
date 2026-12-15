@@ -18,6 +18,9 @@ struct RecordingTimerView: View {
                     stopAndResetTimer()
                 }
             }
+            .onDisappear {
+                stopAndResetTimer()
+            }
     }
 
     private func startTimer() {

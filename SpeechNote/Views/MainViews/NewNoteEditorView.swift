@@ -2,6 +2,8 @@
 import SwiftUI
 
 struct NewNoteEditorView: View {
+    /// The note to edit, or `nil` to create a new one.
+    var note: Note? = nil
     @State private var isTranscribing = false
     var body: some View {
         ZStack {
@@ -22,7 +24,7 @@ struct NewNoteEditorView: View {
                     ZStack {
                         BiggerBottomWaveView()
                         BottomWaveView()
-                        NoteEditorView(isTranscribing: $isTranscribing)
+                        NoteEditorView(note: note, isTranscribing: $isTranscribing)
                     }
                 }
             }
