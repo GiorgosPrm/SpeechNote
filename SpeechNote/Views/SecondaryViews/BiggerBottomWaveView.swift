@@ -8,7 +8,7 @@ struct BiggerBottomWaveView: View {
     var body: some View {
         ZStack{
             Wave(offset: Angle(degrees: waveOffset.degrees), percent: percent)
-                .fill(Color.gray)
+                .fill(Color(.systemGray))
                 .ignoresSafeArea()
         }
         .onAppear{

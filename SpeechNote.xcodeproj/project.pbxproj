@@ -6,10 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		AD2F8E7C30B4A9E50011EB78 /* SpeechNoteSharedDTO in Frameworks */ = {isa = PBXBuildFile; productRef = AD2F8E7B30B4A9E50011EB78 /* SpeechNoteSharedDTO */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
 		AD7612BF3073F19700D580A4 /* SpeechNote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeechNote.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -27,7 +23,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AD2F8E7C30B4A9E50011EB78 /* SpeechNoteSharedDTO in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,7 +73,6 @@
 			);
 			name = SpeechNote;
 			packageProductDependencies = (
-				AD2F8E7B30B4A9E50011EB78 /* SpeechNoteSharedDTO */,
 			);
 			productName = SpeechNote;
 			productReference = AD7612BF3073F19700D580A4 /* SpeechNote.app */;
@@ -109,7 +103,6 @@
 			mainGroup = AD7612B63073F19700D580A4;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				AD2F8E7930B4A5B30011EB78 /* XCRemoteSwiftPackageReference "SpeechNoteSharedDTO" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AD7612C03073F19700D580A4 /* Products */;
@@ -280,8 +273,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -296,7 +289,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -315,8 +308,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -331,7 +324,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -358,24 +351,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		AD2F8E7930B4A5B30011EB78 /* XCRemoteSwiftPackageReference "SpeechNoteSharedDTO" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/GiorgosPrm/SpeechNoteSharedDTO.git";
-			requirement = {
-				branch = main;
-				kind = branch;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		AD2F8E7B30B4A9E50011EB78 /* SpeechNoteSharedDTO */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AD2F8E7930B4A5B30011EB78 /* XCRemoteSwiftPackageReference "SpeechNoteSharedDTO" */;
-			productName = SpeechNoteSharedDTO;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AD7612B73073F19700D580A4 /* Project object */;
 }

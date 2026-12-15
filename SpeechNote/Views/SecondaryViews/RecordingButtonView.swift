@@ -13,7 +13,7 @@ struct RecordingButtonView: View {
                 Text("Tap to record")
                     .font(.title3)
                     .fontWeight(.medium)
-                    .foregroundColor(.black)
+                    .foregroundStyle(.primary)
         }
     }
 }

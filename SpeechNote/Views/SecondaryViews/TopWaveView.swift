@@ -7,7 +7,7 @@ struct TopWaveView: View {
     var body: some View {
         ZStack {
             TopWave(offset: Angle(degrees: waveOffset.degrees), percent: percent)
-                .fill(Color.white)
+                .fill(Color(.systemBackground))
                 .ignoresSafeArea()
             
             // Label

@@ -6,7 +6,6 @@ struct HomeScreen: View {
     var body: some View {
         ZStack {
             LinearGradient(colors: [backgroundColor, lightGreen, beige], startPoint: .topLeading, endPoint: .bottomTrailing)
-                .glassEffect(in: .rect(cornerRadius: 20.0))
                 .ignoresSafeArea()
             
             VStack (alignment: .leading) {

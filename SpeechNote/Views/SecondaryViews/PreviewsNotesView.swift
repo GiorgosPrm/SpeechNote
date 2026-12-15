@@ -4,7 +4,9 @@ import SwiftData
 struct PreviewsNotesView: View {
     @Query(sort: \Note.updatedAt, order: .reverse) private var notes: [Note]
     @Environment(\.modelContext) private var modelContext
-    
+    /// Note waiting for the user to confirm deletion.
+    @State private var noteToDelete: Note?
+
     var body: some View {
         // Remove the nested NavigationStack if it's already inside a NavigationStack in HomeScreen,
         // or keep it and make its background transparent. Here, we clear the list backgrounds:
@@ -45,8 +47,7 @@ struct PreviewsNotesView: View {
                                 }
                                 Divider()
                                 Button(role: .destructive) {
-                                    modelContext.delete(note)
-                                    try? modelContext.save()
+                                    noteToDelete = note
                                 } label: {
                                     Label("Delete", systemImage: "trash")
                                 }
@@ -57,8 +58,15 @@ struct PreviewsNotesView: View {
                                 }
                                 .tint(.blue)
                             }
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button {
+                                    noteToDelete = note
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
+                                .tint(.red)
+                            }
                         }
-                        .onDelete(perform: deleteNotes)
                     }
                     .listRowBackground(Color.clear) // Makes each list cell/row transparent
                 }
@@ -66,13 +74,32 @@ struct PreviewsNotesView: View {
             .scrollContentBackground(.hidden) // Hides the default list background color
             .background(.clear) // Ensures the list itself is transparent
         }
-    }
-    
-    private func deleteNotes(at offsets: IndexSet) {
-        for index in offsets {
-            modelContext.delete(notes[index])
+        .confirmationDialog(
+            "Delete this note?",
+            isPresented: Binding(
+                get: { noteToDelete != nil },
+                set: { if !$0 { noteToDelete = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: noteToDelete
+        ) { note in
+            Button("Delete Note", role: .destructive) {
+                delete(note)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("This can't be undone.")
         }
-        try? modelContext.save()
+    }
+
+    private func delete(_ note: Note) {
+        modelContext.delete(note)
+        do {
+            try modelContext.save()
+        } catch {
+            print("PreviewsNotesView: failed to delete note: \(error)")
+        }
+        noteToDelete = nil
     }
 }
 

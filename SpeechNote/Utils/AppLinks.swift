@@ -8,8 +8,8 @@ enum AppLinks {
     static let supportEmail: String? = "speechnote.app@gmail.com"
 
     /// Hosted privacy policy (see `docs/privacy.html` in the repo). Required by App Review.
-    static let privacyPolicy: URL? = nil
+    static let privacyPolicy: URL? = URL(string: "https://giorgosprm.github.io/SpeechNote/privacy.html")
 
     /// Hosted support page (see `docs/support.html` in the repo). Required in App Store Connect.
-    static let supportPage: URL? = nil
+    static let supportPage: URL? = URL(string: "https://giorgosprm.github.io/SpeechNote/")
 }
